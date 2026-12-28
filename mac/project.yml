@@ -1,0 +1,15 @@
+name: FrostedWatermarkMac
+options:
+  bundleIdPrefix: com.xiaobei
+targets:
+  FrostedWatermarkMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 毛玻璃水印
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.xiaobei.frostedwatermark.mac
