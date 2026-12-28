@@ -1,0 +1,18 @@
+name: FrostedWatermark
+options:
+  bundleIdPrefix: com.xiaobei
+targets:
+  FrostedWatermark:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 毛玻璃水印
+        NSPhotoLibraryAddUsageDescription: 保存水印照片到相册
+        UILaunchStoryboardName: ""
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.xiaobei.frostedwatermark
+      TARGETED_DEVICE_FAMILY: "1,2"
