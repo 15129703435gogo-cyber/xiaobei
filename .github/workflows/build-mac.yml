@@ -1,0 +1,17 @@
+name: Build Mac App
+on: [workflow_dispatch, push]
+jobs:
+  build-mac:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: cd mac && xcodegen generate
+      - run: |
+          cd mac && xcodebuild -project FrostedWatermarkMac.xcodeproj -scheme FrostedWatermarkMac -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - run: |
+          cd mac/build/Build/Products/Release && zip -qr $GITHUB_WORKSPACE/FrostedWatermark-Mac.zip *.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FrostedWatermark-Mac
+          path: FrostedWatermark-Mac.zip
